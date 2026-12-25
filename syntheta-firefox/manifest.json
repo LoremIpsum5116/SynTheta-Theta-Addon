@@ -1,0 +1,85 @@
+{
+  "manifest_version": 3,
+  "name": "SynTheta",
+  "version": "2.5.2",
+  "description": "Unofficial companion for app.theta.dk: notifications, session manager, data export, pretty themes and reading comforts.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "theta-companion@avinoam",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "background": {
+    "scripts": [
+      "lib/api.js",
+      "lib/settings-store.js",
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "SynTheta",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "96": "icons/icon96.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "cookies",
+    "alarms",
+    "notifications",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://app.theta.dk/*",
+    "https://theta.dk/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.theta.dk/*",
+        "https://theta.dk/*"
+      ],
+      "js": [
+        "features/fiber-main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://app.theta.dk/*",
+        "https://theta.dk/*"
+      ],
+      "js": [
+        "lib/shim.js",
+        "lib/api.js",
+        "lib/templates.js",
+        "lib/settings-store.js",
+        "lib/feature-kit.js",
+        "features/toasts.js",
+        "features/keyboardnav.js",
+        "features/draftsync.js",
+        "features/legacylinks.js",
+        "features/feedfilter.js",
+        "features/seen.js",
+        "features/opentabs.js",
+        "features/tweaks.js",
+        "features/anonym.js",
+        "content-panel.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

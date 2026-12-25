@@ -1,0 +1,204 @@
+:root {
+  --accent: #6e31ff;
+  --accent-soft: #efe9ff;
+  --bg: #f7f6fb;
+  --card: #ffffff;
+  --text: #26232e;
+  --muted: #6f6a7d;
+  --border: #e4e1ee;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17151d;
+    --card: #211e29;
+    --text: #eceaf2;
+    --muted: #a49fb3;
+    --border: #35313f;
+    --accent-soft: #2c2350;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 380px;
+  max-height: 560px;
+  overflow-y: auto;
+  margin: 0;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+header h1 { font-size: 15px; margin: 0; flex: 1; }
+#signed-out { color: #c2410c; font-size: 12px; }
+.hidden { display: none !important; }
+
+nav {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+nav button {
+  flex: 1;
+  padding: 9px 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+section.tab { display: none; padding: 12px 14px 16px; }
+section.tab.active { display: block; }
+
+h2 { font-size: 13px; margin: 4px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+h3 { font-size: 12.5px; margin: 14px 0 6px; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-bottom: 7px;
+}
+.list li.unread { border-left: 3px solid var(--accent); }
+.list a { color: inherit; text-decoration: none; display: block; }
+.list a:hover { color: var(--accent); }
+.list .when { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.list .meta { color: var(--muted); font-size: 11px; }
+
+.row { display: flex; gap: 10px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+.inline { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.block { display: block; margin: 8px 0; color: var(--muted); }
+
+input[type="text"], input[type="time"], textarea, select {
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+textarea { width: 100%; resize: vertical; }
+
+button.primary, button.secondary {
+  font: inherit;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+  margin: 4px 6px 4px 0;
+}
+button.primary { background: var(--accent); color: #fff; }
+button.secondary { background: transparent; color: var(--accent); }
+button.secondary:hover, button.primary:hover { filter: brightness(1.08); }
+button.danger { color: #dc2626; border-color: #dc2626; background: transparent; }
+
+.switch { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
+
+details {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+summary { font-weight: 700; cursor: pointer; }
+
+#template-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.tpl-card {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  background: var(--card);
+}
+.tpl-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+.tpl-card .tpl-name { font-weight: 700; font-size: 12.5px; }
+.tpl-card .tpl-blurb { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.tpl-swatch { display: flex; gap: 3px; margin-bottom: 5px; }
+.tpl-swatch i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); }
+.font-card .font-preview { font-size: 17px; margin-bottom: 3px; line-height: 1.2; }
+
+.accent-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 4px; }
+.accent-row button {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid rgba(0,0,0,0.18); cursor: pointer; padding: 0;
+}
+.accent-row button.selected { outline: 2px solid var(--accent); outline-offset: 1px; }
+input[type="color"] {
+  width: 42px; height: 28px; padding: 2px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--card); cursor: pointer;
+}
+
+.hint { color: var(--muted); font-size: 11.5px; }
+.hint a { color: var(--accent); }
+
+/* ---------- moduler tab ---------- */
+
+#module-search {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+}
+.mod-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-bottom: 7px;
+}
+.mod-card.on { border-left: 3px solid var(--accent); }
+.mod-head { display: flex; align-items: flex-start; gap: 10px; }
+.mod-txt { flex: 1; min-width: 0; }
+.mod-name { font-weight: 700; font-size: 12.5px; }
+.mod-desc { color: var(--muted); font-size: 11px; margin-top: 1px; }
+.mod-switch { position: relative; display: inline-block; flex-shrink: 0; cursor: pointer; }
+.mod-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.mod-knob {
+  display: block; width: 34px; height: 20px; border-radius: 999px;
+  background: var(--border); position: relative; transition: background .15s;
+}
+.mod-knob::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--card); transition: left .15s;
+  box-shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+.mod-switch input:checked ~ .mod-knob { background: var(--accent); }
+.mod-switch input:checked ~ .mod-knob::after { left: 16px; }
+.mod-card details { background: none; border: none; border-radius: 0; padding: 0; margin: 6px 0 0; }
+.mod-card summary { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.mod-prefs { margin-top: 6px; }
+.mod-prefs label.block, .mod-prefs label.switch { font-size: 12px; }
+.mod-prefs button.secondary { font-size: 12px; padding: 5px 12px; }
+
+#toast {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--bg);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}

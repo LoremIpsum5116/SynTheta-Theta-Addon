@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" width="22" height="22" />
+    <h1>SynTheta</h1>
+    <span id="signed-out" class="hidden">Ikke logget ind</span>
+  </header>
+
+  <nav>
+    <button data-tab="home" class="active">Hjem</button>
+    <button data-tab="udseende">Udseende</button>
+    <button data-tab="moduler">Moduler</button>
+    <button data-tab="sessions">Sessioner</button>
+    <button data-tab="settings">Indstillinger</button>
+  </nav>
+
+  <!-- ============ HOME ============ -->
+  <section id="tab-home" class="tab active">
+    <div id="home-notifications">
+      <h2>Seneste notifikationer</h2>
+      <ul id="notif-list" class="list"></ul>
+    </div>
+  </section>
+
+  <!-- ============ UDSEENDE ============ -->
+  <section id="tab-udseende" class="tab">
+    <details open>
+      <summary>Sitet (synkroniseres til alle dine enheder)</summary>
+      <div class="row">
+        <label class="inline">Tema
+          <select id="theme">
+            <option value="light">Lys</option>
+            <option value="dark">Mørk</option>
+            <option value="system">System</option>
+          </select>
+        </label>
+        <label class="inline">Tekststørrelse
+          <select id="text-size">
+            <option value="small">Lille</option>
+            <option value="normal">Normal</option>
+            <option value="large">Stor</option>
+            <option value="larger">Større</option>
+          </select>
+        </label>
+      </div>
+      <label class="switch"><input type="checkbox" id="bold-text" /> Fed skrift</label>
+      <label class="switch"><input type="checkbox" id="high-contrast" /> Høj kontrast</label>
+    </details>
+
+    <details open>
+      <summary>Skabelon (kun i denne browser)</summary>
+      <div id="template-grid"></div>
+    </details>
+
+    <details open>
+      <summary>Skrifttype</summary>
+      <div id="font-grid"></div>
+    </details>
+
+    <details open>
+      <summary>Accentfarve</summary>
+      <div class="row">
+        <label class="inline">Vælg farve
+          <input type="color" id="accent-color" />
+        </label>
+      </div>
+      <div id="accent-presets" class="accent-row"></div>
+      <button id="accent-reset" class="secondary">Nulstil accent</button>
+    </details>
+
+    <details>
+      <summary>Egen CSS (tilføjes til skabelonen)</summary>
+      <label class="block">
+        <textarea id="custom-css" rows="4" placeholder="article { border: 1px solid violet; }"></textarea>
+      </label>
+      <button id="save-appearance" class="primary">Gem udseende</button>
+    </details>
+  </section>
+
+  <!-- ============ MODULER ============ -->
+  <section id="tab-moduler" class="tab">
+    <input type="search" id="module-search" placeholder="Søg i moduler…" />
+    <div id="module-list"></div>
+    <details>
+      <summary>Sikkerhedskopi</summary>
+      <p class="hint">Eksportér alle Companion-indstillinger (moduler, udseende, notifikationer) som en JSON-fil — eller importér dem igen.</p>
+      <button id="backup-export" class="secondary">⬇️ Eksportér indstillinger</button>
+      <button id="backup-import" class="secondary">⬆️ Importér indstillinger</button>
+      <input type="file" id="backup-file" accept="application/json" class="hidden" />
+    </details>
+  </section>
+
+  <!-- ============ SESSIONS ============ -->
+  <section id="tab-sessions" class="tab">
+    <p class="hint">Alle enheder, der er logget ind som dig. Du kan logge enhver af dem af — også denne browser.</p>
+    <ul id="session-list" class="list"></ul>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="tab-settings" class="tab">
+    <details open>
+      <summary>Notifikationer</summary>
+      <label class="switch"><input type="checkbox" id="notifier" /> Skrivebordsnotifikationer om nye opslag</label>
+      <div class="row">
+        <label class="inline">Stille fra <input type="time" id="quiet-from" /></label>
+        <label class="inline">til <input type="time" id="quiet-to" /></label>
+      </div>
+      <label class="block">Stille ord (kommasepareret — opslag med disse ord giver ingen notifikation)
+        <input type="text" id="muted-keywords" placeholder="fodbold, møder, ..." />
+      </label>
+    </details>
+
+    <details>
+      <summary>Automatisk mørk tilstand</summary>
+      <label class="switch"><input type="checkbox" id="auto-dark" /> Skift tema automatisk efter klokkeslæt</label>
+      <div class="row">
+        <label class="inline">Mørk fra <input type="time" id="autodark-from" /></label>
+        <label class="inline">til <input type="time" id="autodark-to" /></label>
+      </div>
+    </details>
+
+    <details>
+      <summary>Dine data</summary>
+      <button id="export-bookmarks" class="secondary">⬇️ Eksportér bogmærker (JSON)</button>
+      <button id="order-export" class="secondary">📦 Bestil fuldt dataexport hos Theta</button>
+      <label class="switch"><input type="checkbox" id="export-reminder" /> Mind mig om et dataexport hver 90. dag</label>
+      <p class="hint" id="export-status"></p>
+    </details>
+
+    <p class="hint">Uofficiel udvidelse. Taler kun med app.theta.dk med din egen login-cookie.</p>
+  </section>
+
+  <div id="toast" class="hidden"></div>
+
+  <script src="../lib/shim.js"></script>
+  <script src="../lib/api.js"></script>
+  <script src="../lib/templates.js"></script>
+  <script src="../lib/settings-store.js"></script>
+  <script src="../lib/feature-kit.js"></script>
+  <script src="../features/toasts.js"></script>
+  <script src="../features/keyboardnav.js"></script>
+  <script src="../features/draftsync.js"></script>
+  <script src="../features/legacylinks.js"></script>
+  <script src="../features/feedfilter.js"></script>
+  <script src="../features/seen.js"></script>
+  <script src="../features/opentabs.js"></script>
+  <script src="../features/tweaks.js"></script>
+  <script src="../features/anonym.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
